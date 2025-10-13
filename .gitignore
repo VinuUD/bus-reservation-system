@@ -1,0 +1,17 @@
+# Maven
+/target/
+.mvn/
+.mvn/wrapper/
+pom.xml
+
+# IDEs
+*.iml
+.idea/
+.project
+.classpath
+.settings/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
