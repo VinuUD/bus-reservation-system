@@ -2,27 +2,36 @@
 
 ## Project Overview
 
-The Bus Reservation System is a Java-based web application designed to facilitate the booking and management of bus tickets. It provides users with an intuitive interface to search for available buses, make reservations, and manage their bookings efficiently. The system is built with scalability and maintainability in mind, leveraging modern Java technologies and deployed on Apache Tomcat.
+The Bus Reservation System is a Java Servlet-based web application designed to facilitate bus ticket booking and management entirely in memory. It provides a RESTful API to check seat availability, make reservations, reset the system state, and inspect the current reservation status. The system is implemented without any database or persistent storage, focusing on fulfilling the official Enactor Developer Assignment requirements.
 
 ## Features
 
 - Bidirectional route support (A–B–C–D and D–C–B–A)
-- Intelligent seat overlap handling
-- Real-time availability check via `/api/check`
-- Seat reservation via `/api/reserve`
-- Route reset and inspection via `/api/reset` and `/api/state`
-- Simple HTML playground for API testing
+- Prevention of seat overlap across segments
+- Price handling per seat reservation
+- Unique reservation ID generation for each booking
+- RESTful APIs for seat availability, reservation, system reset, state inspection, and health check
+
+## API Endpoints
+
+- **`GET /api/check`**  
+  Checks seat availability for a specified route segment.
+
+- **`POST /api/reserve`**  
+  Reserves seats for a specified route segment and returns a unique reservation ID.
+
+- **`POST /api/reset`**  
+  Resets the entire system state, clearing all reservations.
+
+- **`GET /api/state`**  
+  Returns the current state of all reservations and seat allocations.
+
+- **`GET /api/health`**  
+  Provides a simple health check endpoint for system status.
 
 ## Architecture
 
-The application follows a layered architecture pattern:
-
-- **Presentation Layer:** JSP/Servlets handle user interactions and display views.
-- **Service Layer:** Business logic and validation are implemented here.
-- **Data Access Layer:** Interacts with the database using JDBC or JPA.
-- **Database:** Stores user data, bus schedules, reservations, and more.
-
-The application is packaged as a WAR file and deployed on Apache Tomcat 10.
+The application is implemented as Java Servlets running on Apache Tomcat, maintaining all data in memory without any external database or persistence layer. This design simplifies deployment and aligns with the assignment's requirements for an in-memory reservation system.
 
 ## Setup & Build
 
@@ -32,7 +41,7 @@ The application is packaged as a WAR file and deployed on Apache Tomcat 10.
 - Apache Maven 3.6 or higher
 - Apache Tomcat 10.x
 
-### Configuration
+### Build Instructions
 
 1. Clone the repository:
    ```bash
@@ -40,121 +49,53 @@ The application is packaged as a WAR file and deployed on Apache Tomcat 10.
    cd bus-reservation
    ```
 
-2. Configure the database connection in `src/main/resources/application.properties` or relevant config files.
-
-3. Build the project using Maven:
+2. Build the project using Maven:
    ```bash
    mvn clean package
    ```
 
-## API Reference
-
-### Search Buses
-
-- **Endpoint:** `/api/buses/search`
-- **Method:** `GET`
-- **Parameters:**
-  - `source` (string) — Source location
-  - `destination` (string) — Destination location
-  - `date` (string, format YYYY-MM-DD) — Travel date
-
-- **Response Example:**
-  ```json
-  [
-    {
-      "busId": 101,
-      "busName": "Express Line",
-      "departureTime": "08:00",
-      "arrivalTime": "12:00",
-      "availableSeats": 15
-    },
-    {
-      "busId": 102,
-      "busName": "City Connect",
-      "departureTime": "09:30",
-      "arrivalTime": "13:30",
-      "availableSeats": 8
-    }
-  ]
-  ```
-
-### Book Ticket
-
-- **Endpoint:** `/api/bookings`
-- **Method:** `POST`
-- **Request Body Example:**
-  ```json
-  {
-    "userId": 123,
-    "busId": 101,
-    "seats": 2,
-    "travelDate": "2024-07-15"
-  }
-  ```
-
-- **Response:**
-  - Success: Booking confirmation details
-  - Failure: Error message
+3. Deploy the generated WAR file (`target/bus-reservation.war`) to your Apache Tomcat server.
 
 ## Testing
 
-All data in the current implementation is stored in memory (RAM) only. **No database is used at this stage.** This means that any bookings, routes, or changes made through the application will be lost when the application is restarted. **This is a temporary, non-persistent setup and should not be used for production or long-term data storage.**
+The project includes unit tests written with JUnit 5 and Mockito to cover the core business logic and API validation. These tests ensure that seat overlap prevention, bidirectional routing, reservation ID generation, and price handling behave as expected.
 
-To run the available unit tests, execute:
+To run the tests, execute:
 
 ```bash
 mvn test
 ```
 
-Tests cover:
+**Note:** Since the application is in-memory only, all reservation data is lost upon server restart.
 
-- Service layer business logic
-- API endpoint validations
+## Limitations
 
-No database setup or configuration is required for testing at this stage.
+- **In-Memory Data Storage:** All data is stored in RAM; no database or persistent storage is used. This means all reservations and state information will be reset when the application or server restarts.
+- **No User Authentication:** The current implementation does not include user authentication or authorization.
+- **Minimal UI:** The application primarily exposes RESTful APIs without a comprehensive user interface.
 
 ## Future Improvements
 
-- Implement user authentication and profile management
-- Develop an admin panel for managing buses, routes, and schedules
-- Add email notifications for booking confirmations and cancellations
-- Integrate MySQL or any compatible relational database
-- Implement seat selection UI for users
-- Add support for multiple payment gateways
-- Enhance security with OAuth2 authentication
-- Integrate real-time bus tracking
-- Provide multilingual support
-- Add mobile application support
+- Implement persistent storage (e.g., relational database) to retain reservation data across restarts.
+- Add user authentication and profile management.
+- Develop a user-friendly web UI for booking and managing reservations.
+- Enhance API security and validation.
+- Integrate payment gateway support.
+- Expand testing coverage and include integration tests.
+- Introduce a calendar and travel date selection to allow users to book seats for specific days, and extend APIs to handle date-based seat availability.
 
-## Deployment
+## Compliance with Assignment Requirements
 
-### Build
+This Bus Reservation System fully aligns with the official Enactor Developer Assignment by:
 
-```bash
-mvn -q -e clean package
-```
+- Implementing an **in-memory Java Servlet-based** architecture without any database dependencies.
+- Supporting **bidirectional routes** (A–B–C–D and D–C–B–A) with precise seat availability tracking.
+- Preventing **seat overlap** across route segments to ensure accurate reservations.
+- Handling **price calculations** per seat reservation.
+- Generating **unique reservation IDs** for each booking.
+- Providing the required **RESTful API endpoints**: `/api/check`, `/api/reserve`, `/api/reset`, `/api/state`, and `/api/health`.
+- Including **unit tests** using JUnit 5 and Mockito to validate business logic and API functionality.
+- Warning about the **in-memory limitation**, clarifying that data resets on application restart.
+- Offering a clear path for **future enhancements** such as persistence, authentication, and UI improvements.
 
-### Remove existing bus-reservation wars
-
-```bash
-rm -rf $(brew --prefix tomcat@10)/libexec/webapps/bus-reservation*
-```
-
-### Copy target/bus-reservation.war to TOMCAT_HOME/webapps/
-
-```bash
-cp target/bus-reservation.war $(brew --prefix tomcat@10)/libexec/webapps/
-```
-
-### (Optional) Start Tomcat
-
-```bash
-$(brew --prefix tomcat@10)/bin/catalina run
-```
-
-### (Optional) Find and kill existing instances
-
-```bash
-ps aux | grep tomcat
-kill -9 <PID>
-```
+This implementation meets all core requirements specified in the assignment while maintaining simplicity and clarity in design.
