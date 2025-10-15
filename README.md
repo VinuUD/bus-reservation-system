@@ -1,3 +1,53 @@
+<div align="center">
+
+# 🚍 Bus Reservation System
+
+**Enactor Developer Assignment Submission**
+
+<p>
+  <img src="https://img.shields.io/badge/Java-17-blue.svg" alt="Java 17" />
+  <img src="https://img.shields.io/badge/Maven-3.6%2B-brightgreen.svg" alt="Maven" />
+  <img src="https://img.shields.io/badge/Tomcat-10.1-yellow.svg" alt="Tomcat 10.1" />
+  <img src="https://img.shields.io/badge/JUnit-5-red.svg" alt="JUnit 5" />
+  <img src="https://img.shields.io/badge/Mockito-Used-green.svg" alt="Mockito" />
+</p>
+
+</div>
+
+---
+
+## Overview
+
+This repository contains the submission for the **Enactor Developer Assignment**, implementing a Bus Reservation System using Java Servlets **without any frameworks**. All logic and data are managed fully in-memory, providing RESTful APIs for seat availability, reservations, and system state. No database or persistence layer is used.
+
+### Folder Structure
+```text
+bus-reservation/
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   └── webapp/
+│   └── test/
+│       └── java/
+├── pom.xml
+├── README.md
+└── ...
+```
+
+### Deployment Quick Start
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/bus-reservation.git
+cd bus-reservation
+
+# Build the project
+mvn clean package
+
+# Deploy the generated WAR to your Tomcat 10.1 server
+cp target/bus-reservation.war <TOMCAT_HOME>/webapps/
+```
+
+
 # Bus Reservation System
 
 ## Project Overview
